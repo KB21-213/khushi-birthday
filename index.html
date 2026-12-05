@@ -571,6 +571,87 @@ canvas#fx {
   }
 }
 
+
+/* labels & markers */
+#app { counter-reset: sec; }
+
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--caramel);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.rev:not(.end) h2::before {
+  counter-increment: sec;
+  content: "0" counter(sec) " /";
+  display: block;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: var(--cherry);
+  margin-bottom: 10px;
+}
+
+.tl { counter-reset: ph; }
+.tl div { counter-increment: ph; }
+
+.tl h3::before {
+  content: "PHASE 0" counter(ph);
+  display: block;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: var(--caramel);
+  margin-bottom: 6px;
+}
+
+.joke .q::after {
+  content: "+";
+  float: right;
+  font-family: Figtree, system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--cherry);
+}
+
+.joke.open .q::after {
+  content: "–";
+  color: #fff;
+}
+
+.env .t::after {
+  content: "[+]";
+  float: right;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--caramel);
+}
+
+.env.open .t::after {
+  content: "[–]";
+}
+
+.curtain {
+  font-size: clamp(24px, 6vw, 36px);
+  text-align: center;
+}
   </style>
 </head>
 <body>
@@ -603,6 +684,7 @@ let unlocked = false;
 
 function lockHTML() {
   return `<div id="lock">
+  <div class="tag">Status · Locked</div>
   <svg class="curve" viewBox="0 0 400 800" preserveAspectRatio="none" fill="none"><path class="path" d="M-20 760 C 120 700, 160 120, 420 60" stroke="var(--caramel)" stroke-width="2" stroke-dasharray="6 8"/></svg>
   <h1>Easy there, 🍒</h1>
   <p class="tease">Patience, caramelcatwoman… good things come to those who wait. 😏</p>
@@ -628,7 +710,7 @@ function secretHTML() {
     ['🌀', 'An ENFP/ENFJ-T… depending on the day', 'A personality that refuses to sit still, and I refuse to look away.'],
     ['🎧', 'A niche music taste', 'Your playlists feel like secret rooms. I keep asking for the key.'],
     ['🎮', 'The only critic who clapped', 'You played the games I made and complimented them, even though games aren’t my best skill. That stuck with me.'],
-    ['🤍', 'Quietly caring', 'You notice small things. You back my ventures, you cared when I got sick from burnout, and you make people feel seen without making a speech about it.']
+    ['🤍', 'Caring', 'You notice small things. You back my ventures, you cared when I got sick from burnout, and you make people feel seen without making a speech about it.']
   ];
   const tl = [
     ['A random group chat', 'No plan, no expectations. Just two usernames in the same room.'],
@@ -643,6 +725,7 @@ function secretHTML() {
     ['Paneer tikka biryani', 'Technically a biryani, spiritually a paneer tikka. A vegetarian loophole with great flavour. We don’t argue with it.'],
     ['“Mai Khushi hu… aur… aur… woh…”', 'The legendary biography interview. Eleven pauses, one sudoku, and the sentence “bas fashion karwalo mere se”. Fashion, noted.'],
     ['Circular activities', 'You’re “inspired by Mr. Keshav” and planning something circular for January. Not a threat to national security. Allegedly. 😈'],
+    ['One Piece, “not every episode”', 'You said it with such confidence. Naruto, AoT, Demon Slayer, JJK, Solo Leveling… you wear the “not every episode” rule well. We can debate it over biryani.'],
     ['Doomscrolling and bed rotting', 'A professional sport. You train daily. Gold medal, no notes.']
   ];
   const env = [
@@ -652,8 +735,9 @@ function secretHTML() {
     ['Open when you can’t decide what to do', 'Go for a run. Eat a gulab jamun. Solve one sudoku. Text me. In any order.']
   ];
   return `
-  <div class="curtain" aria-hidden="true">🍒</div>
+  <div class="curtain" aria-hidden="true">Access granted 🍒</div>
   <header class="wrap hero">
+    <div class="tag">Status · Access granted</div>
     <h1>Happy Birthday, <em>Khushi.</em></h1>
     <p>Congratulations on another lap around the sun. Mine would’ve been boring without a certain cherry in the chat. 😏</p>
     <svg viewBox="0 0 300 200" fill="none" aria-hidden="true"><path class="path" d="M5 190 C 60 190, 90 20, 150 20 S 240 150, 295 40" stroke="var(--cherry)" stroke-width="3" stroke-linecap="round"/><circle cx="295" cy="40" r="7" fill="var(--caramel)"/></svg>
